@@ -30,7 +30,7 @@ ThemeData buildKazumiTheme({
     fontFamily: fontFamily,
     brightness: brightness,
     colorSchemeSeed: colorScheme == null ? seed : null,
-    colorScheme: scheme,
+    colorScheme: colorScheme,
     scaffoldBackgroundColor: scaffold,
     canvasColor: scaffold,
     progressIndicatorTheme: progressIndicatorTheme2024,
