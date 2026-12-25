@@ -133,7 +133,7 @@ class _PopularPageState extends State<PopularPage> {
       crossCount = 6;
     }
     return SliverPadding(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
       sliver: SliverGrid(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           // 行间距
@@ -144,7 +144,7 @@ class _PopularPageState extends State<PopularPage> {
           crossAxisCount: crossCount,
           mainAxisExtent:
               MediaQuery.of(context).size.width / crossCount / 0.65 +
-                  MediaQuery.textScalerOf(context).scale(32.0),
+                  MediaQuery.textScalerOf(context).scale(44.0),
         ),
         delegate: SliverChildBuilderDelegate(
           (BuildContext context, int index) {

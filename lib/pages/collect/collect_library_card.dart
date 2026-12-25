@@ -233,9 +233,10 @@ class _CollectPosterCard extends StatelessWidget {
               ],
             ),
           );
-    return Material(
+    return PosterHover(
+      child: Material(
       color: colors.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(compact ? 16 : 20),
+      borderRadius: BorderRadius.circular(compact ? 18 : 22),
       clipBehavior: Clip.antiAlias,
       child: Semantics(
         button: true,
@@ -260,6 +261,7 @@ class _CollectPosterCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }
