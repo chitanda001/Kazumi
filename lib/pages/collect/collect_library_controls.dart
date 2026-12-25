@@ -19,7 +19,10 @@ class _CollectCategories extends StatelessWidget {
     // color and the selected label turns bold once per category change.
     final labelStyle =
         theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500);
-    return TabBar(
+    return LiquidGlass(
+      borderRadius: BorderRadius.circular(28),
+      padding: const EdgeInsets.all(4),
+      child: TabBar(
       key: const PageStorageKey('collect-filter-strip'),
       controller: controller,
       isScrollable: true,
@@ -28,11 +31,11 @@ class _CollectCategories extends StatelessWidget {
       indicatorSize: TabBarIndicatorSize.tab,
       indicatorPadding: const EdgeInsets.symmetric(horizontal: 2),
       indicator: BoxDecoration(
-        color: colors.primary,
+        color: colors.primary.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(24),
       ),
       indicatorAnimation: TabIndicatorAnimation.elastic,
-      labelColor: colors.onPrimary,
+      labelColor: colors.primary,
       unselectedLabelColor: colors.onSurfaceVariant,
       labelStyle: labelStyle,
       unselectedLabelStyle: labelStyle,
@@ -65,6 +68,7 @@ class _CollectCategories extends StatelessWidget {
             ),
           ),
       ],
+      ),
     );
   }
 }

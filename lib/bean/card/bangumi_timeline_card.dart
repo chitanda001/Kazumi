@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:kazumi/bean/card/network_img_layer.dart';
+import 'package:kazumi/bean/widget/liquid_glass.dart';
 import 'package:kazumi/modules/bangumi/bangumi_item.dart';
 
 class BangumiTimelineCard extends StatelessWidget {
@@ -68,7 +69,8 @@ class BangumiTimelineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
+    return PosterHover(
+      child: Semantics(
       button: true,
       child: Card(
         elevation: 0,
@@ -96,6 +98,7 @@ class BangumiTimelineCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

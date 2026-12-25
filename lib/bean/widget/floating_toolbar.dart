@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:kazumi/bean/widget/expressive_motion.dart';
+import 'package:kazumi/bean/widget/liquid_glass.dart';
 
 const double _barPadding = 8;
 
@@ -17,10 +18,8 @@ class _FloatingToolbar extends StatelessWidget {
     final foreground = vibrant
         ? colors.onPrimaryContainer
         : colors.onSurfaceVariant;
-    return Material(
-      color: vibrant ? colors.primaryContainer : colors.surfaceContainer,
-      shape: const StadiumBorder(),
-      elevation: 6,
+    return LiquidGlass(
+      borderRadius: BorderRadius.circular(32),
       child: IconButtonTheme(
         data: IconButtonThemeData(
           style: IconButton.styleFrom(

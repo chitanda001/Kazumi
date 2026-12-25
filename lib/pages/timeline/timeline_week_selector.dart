@@ -24,24 +24,20 @@ class _TimelineWeekSelector extends StatelessWidget {
     return LayoutBuilder(builder: (context, constraints) {
       final minTabWidth = (scaler.scale(14) * 2 + 16).clamp(48.0, 112.0);
       final scrollable = constraints.maxWidth - 8 < minTabWidth * 7;
-      return DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(4),
-          child: TabBar(
+      return LiquidGlass(
+        borderRadius: BorderRadius.circular(28),
+        padding: const EdgeInsets.all(4),
+        child: TabBar(
             isScrollable: scrollable,
             tabAlignment: scrollable ? TabAlignment.start : TabAlignment.fill,
             dividerHeight: 0,
             indicatorSize: TabBarIndicatorSize.tab,
             indicator: BoxDecoration(
-              color: colors.primary,
+              color: colors.primary.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(24),
             ),
             indicatorAnimation: TabIndicatorAnimation.elastic,
-            labelColor: colors.onPrimary,
+            labelColor: colors.primary,
             unselectedLabelColor: colors.onSurfaceVariant,
             labelPadding: const EdgeInsets.symmetric(horizontal: 4),
             labelStyle: theme.textTheme.labelLarge
@@ -82,7 +78,6 @@ class _TimelineWeekSelector extends StatelessWidget {
                 ),
             ],
           ),
-        ),
       );
     });
   }

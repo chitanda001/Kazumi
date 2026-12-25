@@ -148,16 +148,17 @@ class _SearchResultCard extends StatelessWidget {
     final theme = Theme.of(context);
     final title = item.nameCn.isNotEmpty ? item.nameCn : item.name;
     final year = item.airDate.length >= 4 ? item.airDate.substring(0, 4) : '';
-    return Material(
+    return PosterHover(
+      child: Material(
       type: MaterialType.transparency,
       clipBehavior: Clip.antiAlias,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
           onTap: () => context.pushNamed('/info/', arguments: item),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(20),
                 child: AspectRatio(
                   aspectRatio: coverAspectRatio,
                   child: LayoutBuilder(
@@ -196,6 +197,7 @@ class _SearchResultCard extends StatelessWidget {
                           color: theme.colorScheme.onSurfaceVariant))),
             ]),
           ])),
+      ),
     );
   }
 }

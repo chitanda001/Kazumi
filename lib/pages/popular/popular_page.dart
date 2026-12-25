@@ -6,6 +6,7 @@ import 'package:kazumi/bean/widget/kazumi_menu.dart';
 import 'package:kazumi/modules/bangumi/bangumi_item.dart';
 import 'package:kazumi/pages/popular/popular_controller.dart';
 import 'package:kazumi/bean/card/bangumi_card.dart';
+import 'package:kazumi/bean/widget/liquid_glass.dart';
 import 'package:kazumi/utils/constants.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:window_manager/window_manager.dart';
@@ -132,7 +133,7 @@ class _PopularPageState extends State<PopularPage> {
       crossCount = 6;
     }
     return SliverPadding(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
       sliver: SliverGrid(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           // 行间距
@@ -143,7 +144,7 @@ class _PopularPageState extends State<PopularPage> {
           crossAxisCount: crossCount,
           mainAxisExtent:
               MediaQuery.of(context).size.width / crossCount / 0.65 +
-                  MediaQuery.textScalerOf(context).scale(32.0),
+                  MediaQuery.textScalerOf(context).scale(44.0),
         ),
         delegate: SliverChildBuilderDelegate(
           (BuildContext context, int index) {
@@ -164,12 +165,17 @@ class _PopularPageState extends State<PopularPage> {
       stretch: true,
       expandedHeight: 120,
       elevation: 0,
+      scrolledUnderElevation: 0,
       titleSpacing: 0,
       centerTitle: false,
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
       actions: buildActions(),
       title: null,
-      flexibleSpace: SafeArea(
+      flexibleSpace: LiquidGlass(
+        borderRadius: BorderRadius.zero,
+        showShadow: false,
+        child: SafeArea(
         child: dtb.DragToMoveArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -231,6 +237,7 @@ class _PopularPageState extends State<PopularPage> {
               );
             },
           ),
+        ),
         ),
       ),
     );
