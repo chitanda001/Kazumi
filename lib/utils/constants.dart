@@ -3,10 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:kazumi/request/config/api_endpoints.dart';
 
 class StyleString {
-  static const double cardSpace = 8;
-  static const double safeSpace = 12;
-  static BorderRadius mdRadius = BorderRadius.circular(10);
-  static const Radius imgRadius = Radius.circular(12);
+  static const double cardSpace = 12;
+  static const double safeSpace = 16;
+  static BorderRadius mdRadius = BorderRadius.circular(20);
+  static const Radius imgRadius = Radius.circular(18);
   static const double aspectRatio = 16 / 10;
 }
 
