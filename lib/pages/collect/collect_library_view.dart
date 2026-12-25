@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kazumi/bean/card/network_img_layer.dart';
 import 'package:kazumi/bean/widget/connected_button_group.dart';
+import 'package:kazumi/bean/widget/liquid_glass.dart';
 import 'package:kazumi/bean/widget/empty_state_widget.dart';
 import 'package:kazumi/bean/widget/kazumi_menu.dart';
 import 'package:kazumi/bean/widget/tonal_card.dart';
@@ -313,7 +314,9 @@ class _CollectLibraryViewState extends State<CollectLibraryView>
 
   Widget _searchBar() => Semantics(
         label: '搜索收藏',
-        child: SearchBar(
+        child: LiquidGlass(
+          borderRadius: BorderRadius.circular(28),
+          child: SearchBar(
           controller: _searchController,
           focusNode: _searchFocus,
           leading: const Icon(Icons.search_rounded, size: 22),
@@ -329,13 +332,13 @@ class _CollectLibraryViewState extends State<CollectLibraryView>
               ),
           ],
           elevation: const WidgetStatePropertyAll(0),
-          backgroundColor: WidgetStatePropertyAll(
-              Theme.of(context).colorScheme.surfaceContainerLow),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
           padding: const WidgetStatePropertyAll(
               EdgeInsets.symmetric(horizontal: 16)),
           constraints: const BoxConstraints(minHeight: 48),
           onChanged: _search,
           onSubmitted: (_) => _libraryFocus.requestFocus(),
+        ),
         ),
       );
 

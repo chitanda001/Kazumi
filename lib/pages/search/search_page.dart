@@ -6,6 +6,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 
 import 'package:kazumi/bean/appbar/sys_app_bar.dart';
 import 'package:kazumi/bean/card/network_img_layer.dart';
+import 'package:kazumi/bean/widget/liquid_glass.dart';
 import 'package:kazumi/bean/dialog/adaptive_bottom_sheet.dart';
 import 'package:kazumi/bean/dialog/material_bottom_sheet.dart';
 import 'package:kazumi/bean/widget/kazumi_menu.dart';
@@ -135,17 +136,18 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget _searchField() {
-    final colors = Theme.of(context).colorScheme;
-    return ValueListenableBuilder<TextEditingValue>(
+    return LiquidGlass(
+      borderRadius: BorderRadius.circular(32),
+      child: ValueListenableBuilder<TextEditingValue>(
       valueListenable: _input,
       builder: (context, value, child) => SearchBar(
         controller: _input,
         focusNode: _inputFocus,
         hintText: '搜索番剧名称',
         textInputAction: TextInputAction.search,
-        constraints: const BoxConstraints(minHeight: 64),
+        constraints: const BoxConstraints(minHeight: 56),
         elevation: const WidgetStatePropertyAll(0),
-        backgroundColor: WidgetStatePropertyAll(colors.surfaceContainerHigh),
+        backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
         padding:
             const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
         leading: IconButton(
@@ -166,6 +168,7 @@ class _SearchPageState extends State<SearchPage> {
           ),
         ],
         onSubmitted: _submit,
+      ),
       ),
     );
   }

@@ -31,6 +31,7 @@ class LiquidGlass extends StatelessWidget {
     this.tone = LiquidGlassTone.adaptive,
     this.enableBlur = true,
     this.blurSigma,
+    this.showShadow = true,
     this.clipBehavior = Clip.antiAlias,
   });
 
@@ -40,6 +41,7 @@ class LiquidGlass extends StatelessWidget {
     this.borderRadius = LiquidGlassTokens.capsule,
     this.padding,
     this.blurSigma,
+    this.showShadow = true,
     this.clipBehavior = Clip.antiAlias,
   })  : tone = LiquidGlassTone.player,
         // BackdropFilter over video output can abort Impeller on some
@@ -53,6 +55,7 @@ class LiquidGlass extends StatelessWidget {
   final LiquidGlassTone tone;
   final bool enableBlur;
   final double? blurSigma;
+  final bool showShadow;
   final Clip clipBehavior;
 
   @override
@@ -111,13 +114,15 @@ class LiquidGlass extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        boxShadow: [
-          BoxShadow(
-            color: shadow,
-            blurRadius: isPlayer ? 28 : 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        boxShadow: showShadow
+            ? [
+                BoxShadow(
+                  color: shadow,
+                  blurRadius: isPlayer ? 28 : 24,
+                  offset: const Offset(0, 10),
+                ),
+              ]
+            : null,
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
