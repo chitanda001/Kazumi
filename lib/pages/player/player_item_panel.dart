@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kazumi/bean/widget/kazumi_menu.dart';
+import 'package:kazumi/bean/widget/liquid_glass.dart';
 import 'package:kazumi/bean/widget/play_pause_icon.dart';
 import 'package:kazumi/pages/player/player_adjustment_hud.dart';
 import 'package:kazumi/pages/player/danmaku_destination_sheet.dart';
@@ -732,7 +733,12 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
                   !playerController.panel.showVideoController)
               ? SystemMouseCursors.none
               : SystemMouseCursors.basic,
-          child: PlayerTransportBar(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            child: LiquidGlass.player(
+              borderRadius: BorderRadius.circular(28),
+              padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
+              child: PlayerTransportBar(
             compact: compact,
             timePlacement: PlayerTimeLabelPlacement.forViewport(
               MediaQuery.sizeOf(context),
@@ -776,6 +782,8 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
                     )),
             controls: compact ? const SizedBox.shrink() : _wideControls,
             fullscreen: _buildFullscreenButton(compact),
+              ),
+            ),
           ),
         ),
       );
@@ -813,7 +821,12 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
                   !playerController.panel.showVideoController)
               ? SystemMouseCursors.none
               : SystemMouseCursors.basic,
-          child: Row(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+            child: LiquidGlass.player(
+              borderRadius: BorderRadius.circular(28),
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Row(
             children: [
               IconButton(
                 color: Colors.white,
@@ -982,6 +995,8 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
                 ],
               ),
             ],
+              ),
+            ),
           ),
         ),
       ),
@@ -1000,6 +1015,14 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
         child: Column(
           children: [
             const Spacer(),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: LiquidGlass.player(
+                borderRadius: BorderRadius.circular(28),
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
             if (!playerController.panel.lockPanel)
               IconButton(
                 icon: const Icon(
@@ -1021,6 +1044,10 @@ class _PlayerItemPanelState extends State<PlayerItemPanel> {
                 playerController.panel.lockPanel =
                     !playerController.panel.lockPanel;
               },
+            ),
+                  ],
+                ),
+              ),
             ),
             const Spacer(),
           ],
